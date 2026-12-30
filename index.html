@@ -1,11 +1,102 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html>
 <head>
-<meta charset="UTF-8">
+  <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mon site</title>
+  <title>Mon premier site</title>
+
+  <style>
+    body{
+      background-color:darkblue;
+      color:white;
+      font-family:georgia, serif;
+      text-align:center;
+      padding-top:50px;
+    }
+    h1{
+      color:#ff6600
+    }
+    h2{
+      color:orange;
+    }
+    .para1{
+      color:cyan;
+    }
+    .para2{
+      color:yellow;
+    }
+    .carte {
+  border: 2px solid cyan;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+  padding: 30px;
+  margin: 20px;
+  background-color: #001144;
+    }
+    .btn {
+  background-color: cyan;
+  color: #001144;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  display: inline-block;
+      
+}
+
+.btn.actif {
+  animation: pulser 1s infinite;
+}
+
+@keyframes pulser {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+    table {
+  margin: 20px auto;
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid cyan;
+  padding: 10px 20px;
+}
+  </style>
 </head>
 <body>
-<h1>Bonjour, voici mon site !</h1>
+  <div class="carte">
+
+  <h1>Salut, je suis ENIGMATEL</h1>
+
+  <h2>Bienvenue dans mon monde merveilleux</h2>
+
+  <p class="para1">J'apprends à coder sur Android.</p>
+
+  <p class="para2">Ceci est mon deuxième paragraphe.</p>
+  <button class="btn">Clique ici</button>
+    <p id="message"></p>
+</div>
+  <script>
+  document.querySelector(".btn").addEventListener("click", function() {
+  const message = document.querySelector("#message");
+  this.classList.toggle("actif");
+
+  if (this.classList.contains("actif")) {
+    message.textContent = "🎉 Bravo Enigmatel !";
+    message.style.color = "cyan";
+    message.style.fontWeight = "bold";
+  } else {
+    message.textContent = "";
+  }
+});
+</script>
+  <table border="1">
+  <tr><th>Nom</th><th>Note</th></tr>
+  <tr><td>Awa</td><td>8</td></tr>
+  <tr><td>Koffi</td><td>7</td></tr>
+  </table>
 </body>
 </html>
